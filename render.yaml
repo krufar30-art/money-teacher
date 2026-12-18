@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: network6-accounting
+    runtime: node
+    plan: free           # เก็บข้อมูลใน Google Drive จึงไม่ต้องใช้ Disk
+    buildCommand: "echo ok"
+    startCommand: node server.js
+    envVars:
+      - key: APP_USER
+        sync: false
+      - key: APP_PASS
+        sync: false
+      - key: GOOGLE_CLIENT_ID
+        sync: false
+      - key: GOOGLE_CLIENT_SECRET
+        sync: false
+      - key: GOOGLE_REFRESH_TOKEN
+        sync: false
+      - key: GOOGLE_DRIVE_FOLDER_ID
+        sync: false
