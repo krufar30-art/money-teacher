@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ระบบบัญชีรายรับ-รายจ่าย กิจกรรมวันครู ปี 2570 เครือข่ายพัฒนาคุณภาพการศึกษาที่ 6</title>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff4fb;--card:#fff;--ink:#2a1650;--mute:#66548a;--line:#e6d5f5;--main:#7b2ff7;--on:#fff;--bad:#a82f3d;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#1a1030;--card:#271a45;--ink:#f6efff;--mute:#c3b2e6;--line:#46336f;--main:#c39bff;--on:#1c0b3d;--bad:#ff9aa4;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#1a1030;--card:#271a45;--ink:#f6efff;--mute:#c3b2e6;--line:#46336f;--main:#c39bff;--on:#1c0b3d;--bad:#ff9aa4;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Sarabun,sans-serif}
+main{max-width:900px;margin:auto;padding:20px 14px}
+h1{font-size:1.6rem;margin:0 0 12px;padding:18px;border-radius:14px;color:#fff;background:linear-gradient(100deg,#7b2ff7,#d6247a,#c2500a)}
+section:nth-of-type(1){border-top:6px solid #ff9f1c}section:nth-of-type(2){border-top:6px solid #ff3d8b}section:nth-of-type(3){border-top:6px solid #00a8e8}section:nth-of-type(4){border-top:6px solid #18b26b}section:nth-of-type(5){border-top:6px solid #ff5a3c}section:nth-of-type(6){border-top:6px solid #7b2ff7}
+th{background:color-mix(in srgb,var(--main) 14%,transparent)}
+h2{font-size:1.1rem;margin:0 0 8px}
+section{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px;margin-top:14px}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;align-items:end}
+label{display:block;font-size:.9rem;color:var(--mute)}
+input,button{font:inherit;border-radius:6px;border:1px solid var(--line);padding:7px 10px}
+input{width:100%;background:var(--bg);color:var(--ink)}
+button{background:var(--card);color:var(--ink);cursor:pointer}
+button.p{background:var(--main);color:var(--on);border-color:var(--main);font-weight:600}
+button.d{color:var(--bad)}
+.w{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;white-space:nowrap}
+th,td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:right}
+th:first-child,td:first-child{text-align:left}
+#login{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:16px;background:linear-gradient(120deg,#7b2ff7,#d6247a,#ff9f1c)}
+#login[hidden]{display:none}
+#lf{background:var(--card);border-radius:14px;padding:22px;width:100%;max-width:340px;display:grid;gap:12px}
+#lm{color:var(--bad);min-height:1.5em}
+#viewer{position:fixed;inset:0;z-index:20;background:rgba(20,8,40,.88);display:flex;flex-direction:column;padding:env(safe-area-inset-top,0px) 12px env(safe-area-inset-bottom,0px)}
+#viewer[hidden]{display:none}
+#vbar{padding:10px 0;text-align:right}
+#vbox{flex:1;overflow:auto;text-align:center}
+#vbox img{max-width:100%;border-radius:8px;background:#fff}
+#vbox iframe{width:100%;height:100%;border:0;background:#fff}
+#msg{color:var(--bad);min-height:1.6em;margin:6px 0 0}
+#bal{font-size:1.3rem;font-weight:700;color:var(--main)}
+</style>
+</head>
+<body>
+<div id="login"><form id="lf"><h2>เข้าสู่ระบบ เครือข่ายพัฒนาคุณภาพการศึกษาที่ 6</h2><label>ชื่อผู้ใช้<input id="lu" autocomplete="username"></label><label>รหัสผ่าน<input id="lp" type="password" autocomplete="current-password"></label><div id="lm"></div><button class="p" type="submit">เข้าสู่ระบบ</button></form></div>
+<main id="app" hidden>
+<h1>ระบบบัญชีรายรับ-รายจ่าย กิจกรรมวันครู ปี 2570 เครือข่ายพัฒนาคุณภาพการศึกษาที่ 6 <button id="logout" style="float:right">ออกจากระบบ</button></h1>
+<div id="msg" role="status"></div>
+
+<section><h2>อัตราค่าใช้จ่าย (บาท)</h2>
+<div class="g">
+<label>ค่ากิจกรรม ต่อครู 1 คน<input id="rA" type="number" min="0"></label>
+<label>ค่ากรอบรูป ต่อ 1 กรอบ<input id="rF" type="number" min="0"></label>
+<button id="rSave">บันทึกอัตรา</button>
+</div></section>
+
+<section><h2 id="sTitle">กรอกข้อมูลโรงเรียน</h2>
+<div class="g">
+<label>ชื่อโรงเรียน<input id="name"></label>
+<label>จำนวนครูผู้มาร่วมงาน<input id="teachers" type="number" min="0"></label>
+<label>จำนวนกรอบรูป<input id="net" type="number" min="0"></label>
+<label>ชำระบางส่วน (บาท)<input id="part" type="number" min="0"></label>
+<label>อัปโหลดสลิปโอนเงิน<input id="slip" type="file" accept="image/png,image/jpeg,image/webp,application/pdf"></label>
+<button class="p" id="sSave">บันทึกโรงเรียน</button>
+<button id="sCancel" hidden>ยกเลิกการแก้ไข</button>
+</div></section>
+
+<section><h2 id="eTitle">กรอกรายจ่าย</h2>
+<div class="g">
+<label>รายการ<input id="item"></label>
+<label>จำนวนเงิน (บาท)<input id="amount" type="number" min="0"></label>
+<button class="p" id="eSave">บันทึกรายจ่าย</button>
+<button id="eCancel" hidden>ยกเลิกการแก้ไข</button>
+</div></section>
+
+<section><h2>สรุปรายรับ</h2><div class="w"><table id="sTable"></table></div></section>
+<section><h2>สรุปรายจ่าย</h2><div class="w"><table id="eTable"></table></div></section>
+<section><div id="bal"></div><button class="p" id="pdf">บันทึกสรุปเป็น PDF</button></section>
+</main>
+<div id="viewer" hidden><div id="vbar"><button class="p" id="vclose">ปิดสลิป</button></div><div id="vbox"></div></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const fmt=n=>n.toLocaleString('th-TH');
+let S=[],E=[],R={a:100,f:100},store,downloads=null,assets=null,editS=null,editE=null;
+const say=t=>$('msg').textContent=t;
+const num=id=>{const v=Number($(id).value||0);return Number.isInteger(v*100)||v>=0?v:NaN};
+const calc=s=>{const act=s.teachers*R.a,fr=s.net*R.f;return{act,fr,total:act+fr,got:s.part>0?s.part:s.slip?(s.paid||0):0}};
+const sums=()=>{const t={teachers:0,net:0,act:0,fr:0,total:0,got:0};S.forEach(s=>{const r={...s,...calc(s)};for(const k in t)t[k]+=r[k]});t.out=E.reduce((a,e)=>a+e.amount,0);return t};
+const SH=['โรงเรียน','ครู','กรอบรูป','ค่ากิจกรรม','ค่ากรอบรูป','รวมเงิน','ยอดชำระแล้ว'];
+const sRow=(n,r)=>[n,...[r.teachers,r.net,r.act,r.fr,r.total,r.got].map(fmt)];
+
+const status=s=>s.part>0&&s.part<calc(s).total?`ชำระแล้ว ${fmt(s.part)} ค้าง ${fmt(calc(s).total-s.part)}`:s.part>0?'✅ ชำระเรียบร้อย':!s.slip?'รอชำระ':s.paid===calc(s).total?'✅ ชำระเรียบร้อย':'⚠️ ยอดเปลี่ยน ตรวจสลิป';
+const paidCount=()=>`ชำระแล้ว ${S.filter(s=>status(s).startsWith('✅')).length}/${S.length}`;
+function table(el,head,rows,foot){
+  el.textContent='';
+  const add=(cells,tag,btns)=>{const tr=el.insertRow();cells.forEach(c=>{const x=document.createElement(tag);x.textContent=c;tr.append(x)});if(btns){const td=tr.insertCell();btns.forEach(b=>td.append(b,' '))}};
+  add(head,'th',[]);
+  rows.forEach(r=>add(r.c,'td',r.b));
+  add(foot,'th',[]);
+}
+function btn(text,fn,cls){const b=document.createElement('button');b.textContent=text;b.className=cls||'';b.onclick=()=>fn(b);return b}
+function btnLink(id){return btn('ดูสลิป',()=>{const v=$('viewer'),box=$('vbox');box.textContent='';const img=new Image();img.alt='สลิปโอนเงิน';img.src='/_blob/'+id;img.onerror=()=>{box.textContent='';const f=document.createElement('iframe');f.src='/_blob/'+id;f.title='สลิป';box.append(f)};box.append(img);v.hidden=false})}
+$('vclose').onclick=()=>{$('viewer').hidden=true;$('vbox').textContent=''};
+function delBtn(col,id){let armed=false;return btn('ลบ',async b=>{if(!armed){armed=true;b.textContent='กดอีกครั้งเพื่อลบ';setTimeout(()=>{armed=false;b.textContent='ลบ'},4000);return}await run(()=>store.del(col,id))},'d')}
+async function run(fn){try{say('');await fn();return true}catch(e){say('บันทึกไม่สำเร็จ กรุณาลองใหม่ หรือตรวจสอบว่าคุณมีสิทธิ์แก้ไข');return false}}
+
+function render(){
+  const t=sums();
+  table($('sTable'),[...SH,'สถานะ'],S.map(s=>({c:[...sRow(s.name,{...s,...calc(s)}),status(s)],b:[...(s.slip?[btnLink(s.slip)]:[]),btn('แก้ไข',()=>startS(s)),delBtn('schools',s.id)]})),[...sRow(`รวม ${S.length} โรงเรียน`,t),paidCount()]);
+  table($('eTable'),['รายการ','จำนวนเงิน'],E.map(e=>({c:[e.item,fmt(e.amount)],b:[btn('แก้ไข',()=>startE(e)),delBtn('expenses',e.id)]})),['รวมรายจ่าย',fmt(t.out)]);
+  $('bal').textContent=`รายรับที่ชำระแล้ว ${fmt(t.got)} − รายจ่าย ${fmt(t.out)} = คงเหลือ ${fmt(t.got-t.out)} บาท`;
+  if(!R.a&&!R.f)say('กรุณากรอกอัตราค่ากิจกรรมและค่ากรอบรูปก่อน ยอดเงินจึงจะคำนวณ');
+}
+function startS(s){editS=s?s.id:null;['name','teachers','net','part'].forEach(k=>$(k).value=s?s[k]??'':'');$('sTitle').textContent=s?'แก้ไขข้อมูลโรงเรียน':'กรอกข้อมูลโรงเรียน';$('sCancel').hidden=!s;$('slip').value='';if(s)$('name').focus()}
+function startE(e){editE=e?e.id:null;['item','amount'].forEach(k=>$(k).value=e?e[k]:'');$('eTitle').textContent=e?'แก้ไขรายจ่าย':'กรอกรายจ่าย';$('eCancel').hidden=!e;if(e)$('item').focus()}
+const newId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+$('sSave').onclick=async()=>{const d={name:$('name').value.trim(),teachers:num('teachers'),net:num('net')};
+  if(num('part')>0)d.part=num('part');
+  if(!d.name)return say('กรุณากรอกชื่อโรงเรียน');
+  if([d.teachers,d.net].some(v=>!(v>=0&&Number.isInteger(v))))return say('จำนวนครูและกรอบรูปต้องเป็นจำนวนเต็มตั้งแต่ 0 ขึ้นไป');
+  const old=S.find(s=>s.id===editS),f=$('slip').files[0],id=editS||newId();
+  if(old&&old.slip){d.slip=old.slip;d.paid=old.paid}
+  $('sSave').disabled=true;
+  if(await run(async()=>{if(f){d.slip=(await assets.upload(f)).id;d.paid=calc(d).total}await store.put('schools',id,d)}))startS();
+  $('sSave').disabled=false};
+$('eSave').onclick=async()=>{const d={item:$('item').value.trim(),amount:num('amount')};
+  if(!d.item||!(d.amount>0))return say('กรุณากรอกรายการและจำนวนเงินที่มากกว่า 0');
+  if(await run(()=>store.put('expenses',editE||newId(),d)))startE()};
+$('rSave').onclick=()=>{const d={a:num('rA'),f:num('rF')};if(!(d.a>=0&&d.f>=0))return say('อัตราต้องไม่ติดลบ');run(()=>store.put('settings','rates',d))};
+$('sCancel').onclick=()=>startS();$('eCancel').onclick=()=>startE();
+
+function setRates(r){R={a:r.a??100,f:r.f??100};$('rA').value=R.a;$('rF').value=R.f}
+const api=(m,u,b)=>fetch(u,{method:m,headers:{'Content-Type':'application/json'},body:b?JSON.stringify(b):undefined}).then(r=>{if(r.status===401){enter(false);throw new Error('401')}if(!r.ok)throw new Error(r.status);return r.json()});
+async function load(){const a=await api('GET','/api/all');S=a.schools;E=a.expenses;if(a.rates&&!['rA','rF'].includes(document.activeElement.id))setRates(a.rates);render()}
+store={put:async(c,id,d)=>{await api('PUT','/api/'+c+'/'+id,d);await load()},del:async(c,id)=>{await api('DELETE','/api/'+c+'/'+id);await load()}};
+assets={upload:async f=>{const r=await fetch('/api/slip',{method:'POST',headers:{'Content-Type':f.type},body:f});if(!r.ok)throw new Error('upload');return r.json()}};
+
+$('pdf').onclick=async()=>{
+  try{
+    await document.fonts.load('20px Sarabun','ก');await document.fonts.load('bold 20px Sarabun','ก');
+    const pdf=new jspdf.jsPDF({orientation:'landscape',unit:'pt',format:'a4'});
+    const c=document.createElement('canvas');c.width=1684;c.height=1190;
+    const x=c.getContext('2d'),W=[470,90,110,160,160,160,160,290];
+    let y,pages=0;
+    const flush=()=>{if(pages++)pdf.addPage();pdf.addImage(c.toDataURL('image/jpeg',.92),'JPEG',0,0,842,595)};
+    const blank=()=>{x.fillStyle='#fff';x.fillRect(0,0,1684,1190);x.fillStyle='#000';y=80};
+    const line=(cells,widths,bold)=>{if(y>1130){flush();blank()}x.font=(bold?'bold ':'')+'24px Sarabun';let left=42;
+      cells.forEach((v,i)=>{x.textAlign=i?'right':'left';x.fillText(v,i?left+widths[i]-8:left,y,widths[i]-12);left+=widths[i]});
+      x.fillRect(42,y+12,1600,1);y+=44};
+    blank();
+    line(['ระบบบัญชีรายรับ-รายจ่าย กิจกรรมวันครู ปี 2570'],[1600],true);
+    line([`วันที่ออกรายงาน ${new Date().toLocaleDateString('th-TH',{dateStyle:'long'})}   ค่ากิจกรรม ${fmt(R.a)} บาท/คน   ค่ากรอบรูป ${fmt(R.f)} บาท/กรอบ`],[1600]);
+    y+=20;line([...SH,'สถานะ'],W,true);
+    S.forEach(s=>line([...sRow(s.name,{...s,...calc(s)}),status(s)],W));
+    const t=sums();line([...sRow('รวม',t),paidCount()],W,true);
+    y+=30;line(['รายการรายจ่าย','จำนวนเงิน (บาท)'],[1300,300],true);
+    E.forEach(e=>line([e.item,fmt(e.amount)],[1300,300]));
+    line(['รวมรายจ่าย',fmt(t.out)],[1300,300],true);
+    y+=30;line(['รวมรายรับที่ชำระแล้ว (บาท)',fmt(t.got)],[1300,300],true);
+    line(['คงเหลือ (บาท)',fmt(t.got-t.out)],[1300,300],true);
+    flush();
+    const a=document.createElement('a');a.href=URL.createObjectURL(pdf.output('blob'));a.download='สรุปบัญชี-เครือข่าย6.pdf';a.click();
+  }catch(e){say('ยังไม่ได้บันทึก PDF กรุณากดปุ่มอีกครั้ง')}
+};
+const enter=on=>{$('login').hidden=on;$('app').hidden=!on;if(on)load().catch(()=>say('โหลดข้อมูลไม่สำเร็จ'))};
+$('lf').onsubmit=async e=>{e.preventDefault();
+  try{await api('POST','/api/login',{u:$('lu').value,p:$('lp').value});$('lp').value='';$('lm').textContent='';enter(true)}
+  catch(x){$('lm').textContent='ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง (หรือลองผิดหลายครั้ง กรุณารอสักครู่)'}};
+$('logout').onclick=async()=>{try{await api('POST','/api/logout')}catch(e){}enter(false)};
+fetch('/api/me').then(r=>{if(r.ok)enter(true)}).catch(()=>{});
+setInterval(()=>{if(!$('app').hidden)load().catch(()=>{})},10000);
+setRates({});
+render();
+</script>
+</body>
+</html>
