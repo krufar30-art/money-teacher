@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: network6-accounting
+    runtime: node
+    plan: starter        # ต้องใช้แผนที่มี Persistent Disk (ไม่ใช่ Free) ข้อมูลจึงไม่หาย
+    buildCommand: "echo ok"
+    startCommand: node server.js
+    disk:
+      name: data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: DATA_DIR
+        value: /var/data
+      - key: APP_USER
+        sync: false
+      - key: APP_PASS
+        sync: false
